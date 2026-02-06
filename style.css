@@ -1,0 +1,204 @@
+/* ---------- Estilo General ---------- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #f0f2f5, #e0e7ff);
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Encabezado ---------- */
+header {
+    background: linear-gradient(90deg, #4CAF50, #2E8B57);
+    color: white;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+/* ---------- Alertas ---------- */
+#alerta {
+    display: none;
+    padding: 15px 20px;
+    margin: 20px auto;
+    max-width: 600px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+#alerta.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+#alerta.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* ---------- Formularios ---------- */
+form {
+    max-width: 600px;
+    margin: 20px auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+form input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+form input:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+/* ---------- Botones ---------- */
+button {
+    background: linear-gradient(90deg, #4CAF50, #2E8B57);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #45a049, #276749);
+    transform: scale(1.05);
+}
+
+/* ---------- Lista de Productos ---------- */
+#lista {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0;
+    list-style: none;
+}
+
+#lista li {
+    background-color: white;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#lista li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+#lista li button {
+    margin-left: 10px;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+/* Colores según stock */
+#lista li[style*="red"] { color: #721c24; }
+#lista li[style*="orange"] { color: #856404; }
+
+/* ---------- Total Ingresos ---------- */
+#ingresoTotal {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 15px 20px;
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+}
+
+/* ---------- Producción (panel flotante) ---------- */
+#produccion {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 250px;
+    z-index: 1000;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+#produccion input {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px;
+    font-size: 14px;
+}
+
+#produccion button {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+/* ---------- ANIMACIÓN PERCHAS CONFETI ---------- */
+#lluvia-perchas{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.percha{
+    position: absolute;
+    width: 150px; /* ~4cm */
+    animation: caer linear forwards, vaiven ease-in-out infinite alternate;
+}
+
+@keyframes caer{
+    0%{
+        transform: translateY(-200px) rotate(0deg);
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(110vh) rotate(1080deg);
+        opacity: 0.95;
+    }
+}
+
+@keyframes vaiven{
+    0%{ margin-left: -40px; }
+    100%{ margin-left: 40px; }
+}
